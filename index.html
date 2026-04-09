@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaShift — Futuristic Time Machine</title>
+  <meta name="description" content="NovaShift is a high-fidelity futuristic time travel portal. Navigate through time with precision, safety checks, and AI-assisted guidance." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── STARFIELD BACKGROUND ──────────────────────────────────────── -->
+<div id="starfield">
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+</div>
+
+<!-- ── APP ROOT ──────────────────────────────────────────────────── -->
+<div id="app">
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 1 — WELCOME
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen active" id="screen-welcome">
+    <div class="card" style="max-width: 680px; text-align: center;">
+
+      <div class="logo">
+        <span>NOVA</span><span class="logo-dot">●</span><span>SHIFT</span>
+        <div class="logo-version">INTERFACE v1.0</div>
+      </div>
+
+      <!-- AI Greeting -->
+      <div class="ai-bubble" style="text-align:left; justify-content: center;">
+        <div class="ai-avatar">🤖</div>
+        <div class="ai-text">
+          <strong>NOVA AI:</strong> Hello, Traveler! I'm your temporal navigation assistant. I'll guide you safely through the timeline. All systems are <span style="color:var(--green)">nominal</span> and the quantum flux is stable. Ready when you are!
+        </div>
+      </div>
+
+      <!-- Orb -->
+      <div class="welcome-orb" style="animation:none;">
+        <div class="orb-ring orb-ring-1">
+          <div class="orb-dot" style="top:-5px; left:50%; transform:translateX(-50%);"></div>
+          <div class="orb-dot" style="bottom:-5px; left:50%; transform:translateX(-50%);"></div>
+          <div class="orb-dot" style="left:-5px; top:50%; transform:translateY(-50%);"></div>
+          <div class="orb-dot" style="right:-5px; top:50%; transform:translateY(-50%);"></div>
+        </div>
+        <div class="orb-ring orb-ring-2"></div>
+        <div class="orb-ring orb-ring-3"></div>
+        <div class="orb-core">⚛️</div>
+      </div>
+
+      <h1 class="screen-title">Welcome to <span>NovaShift</span></h1>
+      <p class="screen-subtitle">
+        The world's first quantum-powered time travel interface.<br/>
+        Your journey through time begins with a single step.
+      </p>
+
+      <!-- Quick destination preview bar (from paper design) -->
+      <div style="display:flex; align-items:center; gap:12px; background:rgba(0,212,255,0.05); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px 20px; margin-bottom:36px;">
+        <span style="font-size:20px;">🕰️</span>
+        <div style="flex:1; height:4px; border-radius:2px; background:rgba(255,255,255,0.08); overflow:hidden;">
+          <div style="width:0%; height:100%; background:linear-gradient(90deg,var(--purple),var(--cyan)); border-radius:2px; transition:width 0.3s;" id="welcome-bar"></div>
+        </div>
+        <span style="font-family:var(--font-display); font-size:10px; color:var(--text-muted); letter-spacing:0.15em;">DESTINATION: [ YEAR ]</span>
+        <span style="font-size:16px; cursor:pointer; color:var(--cyan); transition:opacity 0.2s;" onclick="goTo('identity')">⊙</span>
+        <span style="font-size:16px; cursor:pointer; color:var(--purple);" onclick="goTo('identity')">⊕</span>
+      </div>
+
+      <button class="btn btn-primary btn-xl" id="btn-start" onclick="startJourney()">
+        ⚡ &nbsp; Start Time Travel
+      </button>
+
+      <p class="helper-text info" style="justify-content:center; margin-top:16px;">
+        ⚙️ &nbsp; No temporal paradoxes detected · System ready
+      </p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 2 — TRAVELER IDENTITY
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-identity">
+    <div class="card card-accent-purple">
+      <div class="step-indicator">
+        <span class="step-label">Step 1 of 6</span>
+        <div class="step-bar-track"><div class="step-bar-fill" style="width: 16.6%;"></div></div>
+        <span class="step-number">1 / 6</span>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="screen-badge"><div class="dot"></div>TRAVELER IDENTITY</div>
+        <h2 class="screen-title">Who Are <span>You</span>?</h2>
+      </div>
+
+      <div class="ai-bubble">
+        <div class="ai-avatar">🤖</div>
+        <div class="ai-text">
+          <strong>NOVA AI:</strong> Before we can calibrate the quantum transporter, I need your identity credentials. This ensures safe transport and timeline integrity verification.
+        </div>
+      </div>
+
+      <!-- Name -->
+      <div class="form-group">
+        <label class="form-label"><span class="icon">👤</span> Full Name</label>
+        <input type="text" class="form-input" id="input-name" placeholder="Enter your full name" autocomplete="off"
+               oninput="validateName()" />
+        <div class="helper-text info" id="name-helper">Your name will be encoded into the temporal manifest.</div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label class="form-label"><span class="icon">@</span> Email Address</label>
+        <input type="email" class="form-input" id="input-email" placeholder="traveler@novashift.com" autocomplete="off"
+               oninput="validateEmail()" />
+        <div class="helper-text info" id="email-helper">Used for timeline event notifications and emergency retrieval.</div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goTo('welcome')">← Back</button>
+        <button class="btn btn-primary" id="btn-identity-next" onclick="proceedFromIdentity()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 3 — IDENTITY CONFIRMATION
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-identity-confirm">
+    <div class="card">
+      <div class="step-indicator">
+        <span class="step-label">Step 1 of 6</span>
+        <div class="step-bar-track"><div class="step-bar-fill" style="width: 16.6%;"></div></div>
+        <span class="step-number">1 / 6</span>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="screen-badge"><div class="dot"></div>IDENTITY CONFIRMATION</div>
+        <h2 class="screen-title">Confirm Your <span>Identity</span></h2>
+        <p class="screen-subtitle">Please verify your credentials before we proceed with timeline calibration.</p>
+      </div>
+
+      <div class="confirm-field">
+        <div>
+          <div class="confirm-field-label">Full Name</div>
+          <div class="confirm-field-value" id="confirm-name">—</div>
+        </div>
+        <span style="font-size:22px; color:var(--cyan);">👤</span>
+      </div>
+
+      <div class="confirm-field">
+        <div>
+          <div class="confirm-field-label">Email Address</div>
+          <div class="confirm-field-value" id="confirm-email">—</div>
+        </div>
+        <span style="font-size:22px; color:var(--cyan);">@</span>
+      </div>
+
+      <div class="warning-box ok" style="margin-top:8px;">
+        <span>✅</span>
+        <span>Identity data encrypted and ready for temporal manifest encoding. Your credentials will remain confidential across all timelines.</span>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goTo('identity')">✏️ &nbsp;Edit</button>
+        <button class="btn btn-success" onclick="goTo('destination')">Confirm →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 4 — DESTINATION SELECTION
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-destination">
+    <div class="card card-accent-purple">
+      <div class="step-indicator">
+        <span class="step-label">Step 2 of 6</span>
+        <div class="step-bar-track"><div class="step-bar-fill" style="width: 33.2%;"></div></div>
+        <span class="step-number">2 / 6</span>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="screen-badge"><div class="dot"></div>DESTINATION</div>
+        <h2 class="screen-title">Choose Your <span>Destination</span></h2>
+        <p class="screen-subtitle">Select a location anywhere on Earth — across any point in time.</p>
+      </div>
+
+      <div class="ai-bubble">
+        <div class="ai-avatar">🤖</div>
+        <div class="ai-text">
+          <strong>NOVA AI:</strong> Enter a destination or pick from temporal hotspots. Popular choices include Ancient Rome, Renaissance Florence, and 22nd century New Tokyo.
+        </div>
+      </div>
+
+      <!-- Location Input + Dropdown -->
+      <div class="form-group">
+        <label class="form-label"><span class="icon">📍</span> Destination Location</label>
+        <div class="input-wrapper">
+          <input type="text" class="form-input" id="input-location"
+                 placeholder="e.g. Ancient Rome, New York, Tokyo..."
+                 autocomplete="off"
+                 oninput="filterSuggestions(this.value)"
+                 onfocus="openSuggestions()"
+                 onblur="closeSuggestions()" />
+          <div class="suggestion-list" id="suggestion-list">
+            <div class="suggestion-item" onmousedown="selectLocation('Ancient Rome, Italy')">
+              <span class="suggestion-icon">🏛️</span> Ancient Rome, Italy
+            </div>
+            <div class="suggestion-item" onmousedown="selectLocation('Renaissance Florence, Italy')">
+              <span class="suggestion-icon">🎨</span> Renaissance Florence, Italy
+            </div>
+            <div class="suggestion-item" onmousedown="selectLocation('Edo Period, Japan')">
+              <span class="suggestion-icon">⛩️</span> Edo Period, Japan
+            </div>
+            <div class="suggestion-item" onmousedown="selectLocation('Victorian London, England')">
+              <span class="suggestion-icon">🎩</span> Victorian London, England
+            </div>
+            <div class="suggestion-item" onmousedown="selectLocation('Mughal Empire, India')">
+              <span class="suggestion-icon">🕌</span> Mughal Empire, India
+            </div>
+            <div class="suggestion-item" onmousedown="selectLocation('Moon Colony Alpha, 2180')">
+              <span class="suggestion-icon">🌕</span> Moon Colony Alpha, 2180
+            </div>
+            <div class="suggestion-item" onmousedown="selectLocation('New Tokyo, 2150')">
+              <span class="suggestion-icon">🌆</span> New Tokyo, 2150
+            </div>
+          </div>
+        </div>
+        <div class="helper-text info">💡 Begin typing or choose a temporal hotspot below.</div>
+      </div>
+
+      <!-- Quick Pick Chips -->
+      <div class="chip-row">
+        <div class="chip" onclick="selectLocation('Ancient Rome, Italy')">🏛️ Ancient Rome</div>
+        <div class="chip" onclick="selectLocation('Mughal Empire, India')">🕌 Mughal India</div>
+        <div class="chip" onclick="selectLocation('Victorian London, England')">🎩 Victorian London</div>
+        <div class="chip" onclick="selectLocation('New Tokyo, 2150')">🌆 New Tokyo 2150</div>
+        <div class="chip" onclick="selectLocation('Moon Colony Alpha, 2180')">🌕 Moon Colony</div>
+      </div>
+
+      <div class="nav-row" style="margin-top:28px;">
+        <button class="btn btn-secondary" onclick="goTo('identity-confirm')">← Back</button>
+        <button class="btn btn-primary" onclick="proceedFromDestination()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 5 — TIME SELECTION
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-time">
+    <div class="card">
+      <div class="step-indicator">
+        <span class="step-label">Step 3 of 6</span>
+        <div class="step-bar-track"><div class="step-bar-fill" style="width: 50%;"></div></div>
+        <span class="step-number">3 / 6</span>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="screen-badge"><div class="dot"></div>TEMPORAL COORDINATES</div>
+        <h2 class="screen-title">Set Your <span>Time</span></h2>
+        <p class="screen-subtitle">Configure your temporal coordinates with precision.</p>
+      </div>
+
+      <!-- Past / Future Toggle -->
+      <div style="text-align:center; margin-bottom:8px;">
+        <label class="form-label" style="justify-content:center;">Direction of Travel</label>
+      </div>
+      <div class="toggle-group" id="time-toggle">
+        <button class="toggle-option active" id="toggle-past" onclick="setTimePeriod('past')">⬅ Past</button>
+        <button class="toggle-option" id="toggle-future" onclick="setTimePeriod('future')">Future ➡</button>
+      </div>
+
+      <!-- Date Picker -->
+      <div class="form-group">
+        <label class="form-label"><span class="icon">📅</span> Target Date</label>
+        <div class="date-row">
+          <div>
+            <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:6px; font-family:var(--font-ui);">Day</label>
+            <select class="form-input" id="sel-day">
+              <option value="">—</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:6px; font-family:var(--font-ui);">Month</label>
+            <select class="form-input" id="sel-month">
+              <option value="">— Month —</option>
+              <option>January</option><option>February</option><option>March</option>
+              <option>April</option><option>May</option><option>June</option>
+              <option>July</option><option>August</option><option>September</option>
+              <option>October</option><option>November</option><option>December</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:6px; font-family:var(--font-ui);">Year</label>
+            <input type="number" class="form-input" id="input-year" placeholder="e.g. 1750"
+                   oninput="onYearChange(this.value)" style="text-align:center;" />
+          </div>
+        </div>
+        <div class="helper-text info" id="year-helper">⚡ Select a date to calculate timeline stability.</div>
+      </div>
+
+      <!-- Timeline Slider -->
+      <div class="form-group">
+        <label class="form-label"><span class="icon">⏳</span> Timeline Era Slider</label>
+        <div class="slider-container">
+          <div class="slider-labels">
+            <span class="slider-label-text">Year 0</span>
+            <span class="slider-label-text">Today</span>
+            <span class="slider-label-text">Year 3000</span>
+          </div>
+          <input type="range" id="timeline-slider" min="0" max="3000" value="2024"
+                 oninput="onSliderChange(this.value)" />
+          <div class="slider-value-display">
+            <span id="slider-year-display">2024</span><span class="slider-unit">CE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goTo('destination')">← Back</button>
+        <button class="btn btn-primary" onclick="proceedFromTime()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 6 — TIMELINE SAFETY CHECK
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-safety">
+    <div class="card card-accent-gold">
+      <div class="step-indicator">
+        <span class="step-label">Step 3 of 6</span>
+        <div class="step-bar-track"><div class="step-bar-fill" style="width: 50%;"></div></div>
+        <span class="step-number">3 / 6</span>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="screen-badge" style="border-color:rgba(245,200,66,0.4); color:var(--gold); background:rgba(245,200,66,0.08);">
+          <div class="dot" style="background:var(--gold); box-shadow:0 0 6px var(--gold);"></div>SAFETY ANALYSIS
+        </div>
+        <h2 class="screen-title">Timeline <span style="color:var(--gold);">Safety</span> Check</h2>
+        <p class="screen-subtitle">Analyzing temporal stability for your selected coordinates.</p>
+      </div>
+
+      <!-- Stability Ring (rendered with SVG) -->
+      <div class="stability-ring">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="78" stroke="rgba(255,255,255,0.06)" stroke-width="10" fill="none" />
+          <circle id="stability-arc" cx="90" cy="90" r="78" stroke="#00ff99"
+                  stroke-width="10" fill="none"
+                  stroke-linecap="round"
+                  stroke-dasharray="490" stroke-dashoffset="50"
+                  style="transition: stroke-dashoffset 1.2s ease, stroke 0.5s ease;" />
+        </svg>
+        <div class="stability-percent">
+          <div class="stability-number" id="stability-number" style="color:var(--green);">90%</div>
+          <div class="stability-label">STABLE</div>
+        </div>
+      </div>
+
+      <!-- Warning message -->
+      <div class="warning-box ok" id="stability-warning">
+        <span>✅</span>
+        <span id="stability-msg">Timeline stability is excellent. No paradox risks detected. Safe to proceed with displacement.</span>
+      </div>
+
+      <!-- Stability Factors -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:24px;">
+        <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px; text-align:center;">
+          <div style="font-size:20px; margin-bottom:4px;">🕳️</div>
+          <div style="font-family:var(--font-display); font-size:10px; color:var(--text-muted); letter-spacing:0.12em; text-transform:uppercase;">Paradox Risk</div>
+          <div style="font-family:var(--font-ui); font-size:16px; font-weight:600; color:var(--green); margin-top:4px;" id="paradox-risk">LOW</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px; text-align:center;">
+          <div style="font-size:20px; margin-bottom:4px;">⚡</div>
+          <div style="font-family:var(--font-display); font-size:10px; color:var(--text-muted); letter-spacing:0.12em; text-transform:uppercase;">Flux Variance</div>
+          <div style="font-family:var(--font-ui); font-size:16px; font-weight:600; color:var(--cyan); margin-top:4px;" id="flux-variance">±0.03%</div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goTo('time')">← Go Back</button>
+        <button class="btn btn-gold" id="btn-proceed-safety" onclick="proceedFromSafety()">Proceed →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 7 — DURATION SELECTION
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-duration">
+    <div class="card card-accent-purple">
+      <div class="step-indicator">
+        <span class="step-label">Step 4 of 6</span>
+        <div class="step-bar-track"><div class="step-bar-fill" style="width: 66.6%;"></div></div>
+        <span class="step-number">4 / 6</span>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="screen-badge"><div class="dot"></div>DURATION CONFIG</div>
+        <h2 class="screen-title">How <span>Long</span> Will You Stay?</h2>
+        <p class="screen-subtitle">Configure your temporal stay duration. Your present remains frozen.</p>
+      </div>
+
+      <!-- Days Slider -->
+      <div class="form-group">
+        <label class="form-label"><span class="icon">📆</span> Days</label>
+        <div class="slider-container">
+          <div class="slider-labels">
+            <span class="slider-label-text">0 days</span>
+            <span class="slider-label-text">30 days</span>
+          </div>
+          <input type="range" id="days-slider" min="0" max="30" value="5"
+                 oninput="updateDayDisplay(this.value)" />
+          <div class="slider-value-display">
+            <span id="days-display">5</span><span class="slider-unit">days</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hours Slider -->
+      <div class="form-group">
+        <label class="form-label"><span class="icon">🕐</span> Hours</label>
+        <div class="slider-container">
+          <div class="slider-labels">
+            <span class="slider-label-text">0 hrs</span>
+            <span class="slider-label-text">24 hrs</span>
+          </div>
+          <input type="range" id="hours-slider" min="0" max="24" value="6"
+                 oninput="updateHourDisplay(this.value)" />
+          <div class="slider-value-display">
+            <span id="hours-display">6</span><span class="slider-unit">hours</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="warning-box ok">
+        <span>⏱️</span>
+        <span id="duration-summary-text">Total stay: 5 days and 6 hours. Quantum field reserves are sufficient for this duration.</span>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goTo('safety')">← Back</button>
+        <button class="btn btn-primary" onclick="proceedFromDuration()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 8 — RETURN LOCATION
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-return">
+    <div class="card">
+      <div class="step-indicator">
+        <span class="step-label">Step 5 of 6</span>
+        <div class="step-bar-track"><div class="step-bar-fill" style="width: 83.3%;"></div></div>
+        <span class="step-number">5 / 6</span>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="screen-badge"><div class="dot"></div>RETURN COORDINATES</div>
+        <h2 class="screen-title">Return <span>Location</span></h2>
+        <p class="screen-subtitle">Where should we bring you back after your temporal journey?</p>
+      </div>
+
+      <div class="ai-bubble">
+        <div class="ai-avatar">🤖</div>
+        <div class="ai-text">
+          <strong>NOVA AI:</strong> Configuring return beacon. By default, you'll materialize exactly where and when you departed. Quantum anchoring prevents displacement drift.
+        </div>
+      </div>
+
+      <!-- Checkbox -->
+      <div class="checkbox-group checked" id="return-same-cb" onclick="toggleReturnOption()">
+        <input type="checkbox" id="cb-return-same" checked />
+        <div class="checkbox-visual">✓</div>
+        <div class="checkbox-text">Return to my current location &amp; time</div>
+      </div>
+
+      <!-- Alternate Location + Time (conditionally shown) -->
+      <div id="alternate-return-section" style="display:none;">
+        <div class="form-group">
+          <label class="form-label"><span class="icon">📍</span> Alternate Return Location</label>
+          <input type="text" class="form-input" id="input-return-location"
+                 placeholder="e.g. London; Mars Station 12, 2075..."
+                 oninput="state.returnLocation = this.value" />
+          <div class="helper-text info">Enter your desired return location.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><span class="icon">🕐</span> Alternate Return Time</label>
+          <input type="text" class="form-input" id="input-return-time"
+                 placeholder="e.g. 2024-01-15 09:30 AM"
+                 oninput="state.returnTime = this.value" />
+          <div class="helper-text info">Specify the exact date &amp; time to return to. Temporal accuracy ±3 min.</div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goTo('duration')">← Back</button>
+        <button class="btn btn-primary" onclick="proceedFromReturn()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 9 — FINAL SUMMARY
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-summary">
+    <div class="card card-accent-green">
+      <div class="step-indicator">
+        <span class="step-label">Step 6 of 6</span>
+        <div class="step-bar-track"><div class="step-bar-fill" style="width: 100%;"></div></div>
+        <span class="step-number">6 / 6</span>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="screen-badge" style="border-color:rgba(0,255,153,0.3); color:var(--green); background:rgba(0,255,153,0.07);">
+          <div class="dot" style="background:var(--green); box-shadow:0 0 6px var(--green);"></div>MISSION SUMMARY
+        </div>
+        <h2 class="screen-title">Review Your <span style="color:var(--green);">Mission</span></h2>
+        <p class="screen-subtitle">Confirm all parameters before initiating temporal displacement.</p>
+      </div>
+
+      <!-- Summary Rows -->
+      <div class="summary-row">
+        <div class="summary-icon">👤</div>
+        <div><div class="summary-key">Traveler</div><div class="summary-val" id="sum-name">—</div></div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-icon">@</div>
+        <div><div class="summary-key">Email</div><div class="summary-val" id="sum-email">—</div></div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-icon">📍</div>
+        <div><div class="summary-key">Destination</div><div class="summary-val" id="sum-destination">—</div></div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-icon">📅</div>
+        <div><div class="summary-key">Target Year</div><div class="summary-val" id="sum-year">—</div></div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-icon">⏱️</div>
+        <div><div class="summary-key">Duration</div><div class="summary-val" id="sum-duration">—</div></div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-icon">🔁</div>
+        <div><div class="summary-key">Return Location</div><div class="summary-val" id="sum-return">—</div></div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-icon">🛡️</div>
+        <div><div class="summary-key">Stability</div><div class="summary-val" id="sum-stability">—</div></div>
+      </div>
+
+      <div class="warning-box ok" style="margin-top:4px;">
+        <span>🚀</span>
+        <span>All systems are green. Quantum transporter charged at 100%. Ready for temporal displacement on your command.</span>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goTo('return')">← Review</button>
+        <button class="btn btn-gold" onclick="initiateTravel()" style="font-size:13px; padding:16px 40px;">
+          ⚡ Initiate Travel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 10 — ERROR: INVALID EMAIL
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-error-email">
+    <div class="card card-accent-red" style="text-align:center;">
+      <div class="error-icon-large">📧</div>
+      <div class="error-code">ERROR · IDENTITY PROTOCOL 404</div>
+
+      <h2 class="screen-title" style="color:var(--red);">Invalid <span style="color:var(--text-primary);">Email</span> Format</h2>
+      <p class="screen-subtitle">
+        We couldn't encode your identity into the temporal manifest.<br/>
+        The email address you entered doesn't match our accepted format.
+      </p>
+
+      <div class="warning-box danger">
+        <span>⚠️</span>
+        <div>
+          <strong style="display:block; margin-bottom:4px;">What went wrong?</strong>
+          Your email must follow the format: <code style="color:var(--cyan); background:rgba(0,212,255,0.08); padding:2px 6px; border-radius:4px; font-size:13px;">name@domain.com</code><br/>
+          <span style="color: var(--red);" id="err-email-display">—</span>
+        </div>
+      </div>
+
+      <div class="warning-box" style="background:rgba(0,212,255,0.06); border-color:var(--border-active); color:var(--cyan); text-align:left; margin-bottom:32px;">
+        <span>💡</span>
+        <span>Double-check for common typos: missing <strong>@</strong> symbol, extra spaces, or incorrect domain extensions (.con instead of .com).</span>
+      </div>
+
+      <button class="btn btn-primary btn-xl" onclick="goTo('identity')">🔄 &nbsp; Try Again</button>
+
+      <p class="helper-text" style="justify-content:center; margin-top:16px; color:var(--text-muted);">
+        Or <span style="color:var(--cyan); cursor:pointer;" onclick="goTo('welcome')">return to Welcome</span> to start over.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 11 — ERROR: INVALID LOCATION-TIME
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-error-loctime">
+    <div class="card card-accent-red" style="text-align:center;">
+      <div class="error-icon-large">🌍</div>
+      <div class="error-code">ERROR · PARADOX DETECTED · CODE-7</div>
+
+      <h2 class="screen-title" style="color:var(--red);">Location <span style="color:var(--text-primary);">Doesn't Exist</span></h2>
+      <p class="screen-subtitle">
+        The destination you selected did not exist during the era you chose.<br/>
+        A temporal paradox would occur if we proceeded.
+      </p>
+
+      <div class="warning-box danger" style="text-align:left; margin-bottom:16px;">
+        <span>🕳️</span>
+        <div>
+          <strong style="display:block; margin-bottom:4px;">Paradox Analysis</strong>
+          <strong style="color:var(--red);" id="err-loc-display">—</strong> did not exist in the selected time period.
+          Attempting transport would destabilize the quantum field and create a causality loop.
+        </div>
+      </div>
+
+      <div class="warning-box" style="background:rgba(0,212,255,0.06); border-color:var(--border-active); color:var(--cyan); text-align:left; margin-bottom:32px;">
+        <span>💡</span>
+        <span>Try selecting a different time period that aligns with your destination's existence, or choose a different location entirely.</span>
+      </div>
+
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="goTo('time')" style="padding:14px 26px;">
+          📅 &nbsp; Change Time
+        </button>
+        <button class="btn btn-primary" onclick="goTo('destination')" style="padding:14px 26px;">
+          📍 &nbsp; Change Location
+        </button>
+      </div>
+
+      <p class="helper-text" style="justify-content:center; margin-top:20px; color:var(--text-muted);">
+        Need help? Ask <span style="color:var(--purple); cursor:pointer;" onclick="goTo('welcome')">NOVA AI</span> for compatible destination suggestions.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 12 — LAUNCH
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-launch">
+    <div class="card" style="text-align:center;">
+      <div class="screen-badge" style="margin:0 auto 24px; border-color:rgba(245,200,66,0.4); color:var(--gold); background:rgba(245,200,66,0.08);">
+        <div class="dot" style="background:var(--gold); box-shadow:0 0 6px var(--gold);"></div>
+        TEMPORAL DISPLACEMENT INITIATED
+      </div>
+
+      <h2 class="screen-title">Initiating <span>Temporal</span> Jump</h2>
+      <p class="screen-subtitle">Quantum core charging… Do not move or blink.</p>
+
+      <!-- Countdown: shows 🚀 at start, switches to 3-2-1 only at the end -->
+      <div class="countdown-display">
+        <div class="countdown-number" id="countdown-number">🚀</div>
+      </div>
+
+      <!-- Phase label -->
+      <div class="screen-badge" style="margin: 0 auto 20px; animation:none;" id="launch-phase-badge">
+        <div class="dot" style="background:var(--gold); box-shadow:0 0 6px var(--gold);"></div>
+        <span id="launch-phase-text">QUANTUM CORE CHARGING</span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-track">
+        <div class="progress-fill" id="launch-progress" style="width: 0%;"></div>
+      </div>
+      <div class="progress-label" id="launch-progress-label">INITIALIZING SYSTEMS — 0%</div>
+
+      <!-- Status log -->
+      <div style="background:rgba(0,0,0,0.3); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:16px; text-align:left; font-family:monospace; font-size:12px; color:var(--text-muted); max-height:120px; overflow-y:auto;" id="launch-log">
+        <div style="color:var(--green);">> NovaShift OS v4.7.2 — BOOT OK</div>
+        <div>> Initializing quantum field emitters...</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCREEN 13 — ARRIVAL
+  ══════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-arrival">
+    <div class="card card-accent-green" style="text-align:center;">
+
+      <div class="success-badge">
+        <div class="success-icon">✅</div>
+        <div>
+          <div class="success-title">TIME TRAVEL SUCCESSFUL!</div>
+          <div style="font-family:var(--font-ui); font-size:13px; color:var(--text-muted); margin-top:4px;">Temporal displacement completed without paradox.</div>
+        </div>
+      </div>
+
+      <div class="ai-bubble" style="text-align:left;">
+        <div class="ai-avatar">🤖</div>
+        <div class="ai-text">
+          <strong>NOVA AI:</strong> Welcome to your new timeline, Traveler! You have successfully displaced through time. Your return beacon is active and locked. Enjoy your stay!
+        </div>
+      </div>
+
+      <h2 class="screen-title" style="margin-bottom:24px;">Arrival <span>Report</span></h2>
+
+      <!-- Travel Details -->
+      <div style="background:rgba(0,255,153,0.05); border:1px solid rgba(0,255,153,0.2); border-radius:var(--radius-lg); padding:24px; margin-bottom:28px; text-align:left;">
+        <div class="summary-row" style="background:transparent; border:none; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); margin-bottom:4px;">
+          <div class="summary-icon">📍</div>
+          <div><div class="summary-key">Destination</div><div class="summary-val" id="arr-destination">—</div></div>
+        </div>
+        <div class="summary-row" style="background:transparent; border:none; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); margin-bottom:4px;">
+          <div class="summary-icon">📅</div>
+          <div><div class="summary-key">Time Period</div><div class="summary-val" id="arr-year">—</div></div>
+        </div>
+        <div class="summary-row" style="background:transparent; border:none; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); margin-bottom:4px;">
+          <div class="summary-icon">⏱️</div>
+          <div><div class="summary-key">Duration</div><div class="summary-val" id="arr-duration">—</div></div>
+        </div>
+        <div class="summary-row" style="background:transparent; border:none; padding:8px 0;">
+          <div class="summary-icon">🔁</div>
+          <div><div class="summary-key">Return Beacon</div><div class="summary-val" id="arr-return">LOCKED ✅</div></div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" style="padding:16px 32px;" onclick="exploreAction()">
+          🔍 &nbsp; Explore
+        </button>
+        <button class="btn btn-gold" style="padding:16px 32px;" onclick="returnHome()">
+          🏠 &nbsp; Return Home
+        </button>
+      </div>
+
+      <p class="helper-text" style="justify-content:center; margin-top:20px; color:var(--text-muted);">
+        Timeline integrity: <span style="color:var(--green);" id="arr-stability">—</span> · Causality: Intact
+      </p>
+    </div>
+  </div>
+
+</div><!-- /#app -->
+
+<script src="script.js?v=3"></script>
+</body>
+</html>
