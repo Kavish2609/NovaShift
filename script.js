@@ -1,9 +1,8 @@
 /* ===================================================================
    NOVASHIFT — script.js
-   State Management, Navigation, Validation, Animations
    =================================================================== */
 
-// ── GLOBAL STATE ──────────────────────────────────────────────────
+// GLOBAL STATE 
 const state = {
   name: '',
   email: '',
@@ -20,7 +19,7 @@ const state = {
   currentScreen: 'welcome',
 };
 
-// ── SCREEN MAP (ID ↔ logical name) ────────────────────────────────
+// SCREEN MAP (ID ↔ logical name) 
 const SCREENS = {
   'welcome':          'screen-welcome',
   'identity':         'screen-identity',
@@ -37,7 +36,7 @@ const SCREENS = {
   'arrival':          'screen-arrival',
 };
 
-// ── NAVIGATION ────────────────────────────────────────────────────
+// NAVIGATION 
 function goTo(screenName, skipPre = false) {
   if (!SCREENS[screenName]) return console.warn('Unknown screen:', screenName);
 
@@ -63,11 +62,10 @@ function goTo(screenName, skipPre = false) {
   }, 180);
 }
 
-// ── PREP SCREENS WITH STATE DATA ─────────────────────────────────
+// PREP SCREENS WITH STATE DATA
 function prepareScreen(name) {
   switch (name) {
     case 'identity': {
-      // Bug #1 fix: clear inputs and reset helper text each time screen loads
       const nameInput  = document.getElementById('input-name');
       const emailInput = document.getElementById('input-email');
       const nameHelper = document.getElementById('name-helper');
@@ -115,7 +113,7 @@ function prepareScreen(name) {
   }
 }
 
-// ── HELPERS ───────────────────────────────────────────────────────
+// HELPERS
 function setText(id, val) {
   const el = document.getElementById(id);
   if (el) el.textContent = val;
@@ -126,7 +124,7 @@ function setHTML(id, val) {
   if (el) el.innerHTML = val;
 }
 
-// ── STARFIELD GENERATOR ───────────────────────────────────────────
+// STARFIELD GENERATOR 
 function generateStars() {
   const sf = document.getElementById('starfield');
   for (let i = 0; i < 180; i++) {
@@ -146,7 +144,7 @@ function generateStars() {
   }
 }
 
-// ── ANIMATE WELCOME BAR ───────────────────────────────────────────
+// ANIMATE WELCOME BAR 
 function animateWelcomeBar() {
   const bar = document.getElementById('welcome-bar');
   if (!bar) return;
@@ -158,7 +156,7 @@ function animateWelcomeBar() {
   }, 30);
 }
 
-// ── START JOURNEY ─────────────────────────────────────────────────
+// START JOURNEY 
 function startJourney() {
   const btn = document.getElementById('btn-start');
   btn.textContent = '⚡  Initiating…';
@@ -172,7 +170,7 @@ function startJourney() {
   }, 900);
 }
 
-// ── POPULATE DAYS DROPDOWN (max days per month) ───────────────────
+// POPULATE DAYS DROPDOWN (max days per month) 
 function populateDayDropdown() {
   const sel = document.getElementById('sel-day');
   if (!sel) return;
@@ -225,7 +223,7 @@ function updateDayOptions() {
   }
 }
 
-// ── VALIDATION: NAME ──────────────────────────────────────────────
+// VALIDATION: NAME 
 function validateName() {
   const input  = document.getElementById('input-name');
   const helper = document.getElementById('name-helper');
@@ -246,7 +244,7 @@ function validateName() {
   }
 }
 
-// ── VALIDATION: EMAIL ─────────────────────────────────────────────
+// VALIDATION: EMAIL
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validateEmail() {
@@ -269,7 +267,7 @@ function validateEmail() {
   }
 }
 
-// ── PROCEED FROM IDENTITY ─────────────────────────────────────────
+// PROCEED FROM IDENTITY 
 function proceedFromIdentity() {
   state.name  = document.getElementById('input-name').value.trim();
   state.email = document.getElementById('input-email').value.trim();
@@ -289,7 +287,7 @@ function proceedFromIdentity() {
   goTo('identity-confirm');
 }
 
-// ── DESTINATION ───────────────────────────────────────────────────
+// DESTINATION 
 const LOCATIONS = [
   'Ancient Rome, Italy',
   'Renaissance Florence, Italy',
@@ -347,7 +345,7 @@ function proceedFromDestination() {
   goTo('time');
 }
 
-// ── TIME SELECTION ────────────────────────────────────────────────
+// TIME SELECTION 
 function setTimePeriod(period) {
   state.timePeriod = period;
   document.getElementById('toggle-past').classList.toggle('active', period === 'past');
@@ -394,7 +392,6 @@ function proceedFromTime() {
     return;
   }
 
-  // Bug #2 fix: validate that both month and day are selected
   if (!state.month || state.month === '— Month —' || !state.day) {
     shakeElement('sel-month');
     shakeElement('sel-day');
@@ -428,13 +425,13 @@ function proceedFromTime() {
   goTo('safety');
 }
 
-// ── STABILITY CALCULATION ─────────────────────────────────────────
+// STABILITY CALCULATION 
 function computeStability() {
   const yr  = parseInt(state.year) || 2000;
   const now = new Date().getFullYear();
   const dist = Math.abs(yr - now);
 
-  // Farther = more variance = lower stability (60–98%)
+  // Further = more variance = lower stability (60–98%)
   const raw = Math.max(60, 98 - Math.floor(dist / 30));
   // Add slight randomness
   state.stability = raw + Math.floor(Math.random() * 5 - 2);
@@ -491,7 +488,7 @@ function proceedFromSafety() {
   goTo('duration');
 }
 
-// ── DURATION ──────────────────────────────────────────────────────
+// DURATION 
 function updateDayDisplay(val) {
   state.days = parseInt(val);
   document.getElementById('days-display').textContent = val;
@@ -499,7 +496,6 @@ function updateDayDisplay(val) {
 }
 
 function updateHourDisplay(val) {
-  // Bug #3 fix: clamp to 24 max
   const v = Math.min(parseInt(val), 24);
   state.hours = v;
   document.getElementById('hours-display').textContent = v;
@@ -525,7 +521,7 @@ function proceedFromDuration() {
   goTo('return');
 }
 
-// ── RETURN OPTION ─────────────────────────────────────────────────
+// RETURN OPTION
 function toggleReturnOption() {
   state.returnSame = !state.returnSame;
   const cb      = document.getElementById('return-same-cb');
@@ -540,7 +536,6 @@ function toggleReturnOption() {
 function proceedFromReturn() {
   if (!state.returnSame) {
     state.returnLocation = document.getElementById('input-return-location').value.trim();
-    // Bug #4 fix: also collect return time
     state.returnTime = document.getElementById('input-return-time')?.value.trim() || '';
     if (!state.returnLocation) {
       shakeElement('input-return-location');
@@ -551,7 +546,7 @@ function proceedFromReturn() {
   goTo('summary');
 }
 
-// ── POPULATE SUMMARY ──────────────────────────────────────────────
+// POPULATE SUMMARY
 function populateSummary() {
   const monthNames = ['','January','February','March','April','May','June','July','August','September','October','November','December'];
   const monthIdx   = document.getElementById('sel-month')?.selectedIndex || 0;
@@ -571,14 +566,13 @@ function populateSummary() {
   setText('sum-stability',   state.stability + '% — ' + (state.stability >= 85 ? '🟢 Excellent' : state.stability >= 70 ? '🟡 Moderate' : '🔴 Critical'));
 }
 
-// ── INITIATE TRAVEL → LAUNCH SCREEN ──────────────────────────────
+// INITIATE TRAVEL → LAUNCH SCREEN 
 function initiateTravel() {
   goTo('launch', true);
   setTimeout(runLaunchSequence, 400);
 }
 
-// ── LAUNCH SEQUENCE ───────────────────────────────────────────────
-// Bug #5 fix: show 🚀 rocket first, run progress phases, then 3-2-1 countdown
+// LAUNCH SEQUENCE 
 // only in the last 3 seconds before jump.
 function runLaunchSequence() {
   const phases = [
@@ -647,7 +641,7 @@ function runLaunchSequence() {
   }, COUNTDOWN_START);
 }
 
-// ── POPULATE ARRIVAL ──────────────────────────────────────────────
+// POPULATE ARRIVAL 
 function populateArrival() {
   const monthNames = ['','January','February','March','April','May','June','July','August','September','October','November','December'];
   const monthIdx   = document.getElementById('sel-month')?.selectedIndex || 0;
@@ -664,7 +658,7 @@ function populateArrival() {
   setText('arr-stability',   state.stability + '%');
 }
 
-// ── EXPLORE / RETURN HOME ─────────────────────────────────────────
+// EXPLORE / RETURN HOME 
 function exploreAction() {
   showToast('🔍 Activating temporal explorer mode… Good luck, Traveler!', 'success');
 }
@@ -677,7 +671,7 @@ function returnHome() {
   }, 2000);
 }
 
-// ── RESET STATE ───────────────────────────────────────────────────
+// RESET STATE 
 function resetState() {
   state.name = ''; state.email = ''; state.destination = '';
   state.timePeriod = 'past'; state.day = ''; state.month = '';
@@ -716,7 +710,7 @@ function resetState() {
   document.getElementById('countdown-number').textContent = '🚀';
 }
 
-// ── SHAKE ANIMATION (error feedback) ─────────────────────────────
+// SHAKE ANIMATION (error feedback)
 function shakeElement(id) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -724,7 +718,7 @@ function shakeElement(id) {
   el.addEventListener('animationend', () => { el.style.animation = ''; }, { once: true });
 }
 
-// ── TOAST NOTIFICATION ────────────────────────────────────────────
+// TOAST NOTIFICATION
 let toastTimeout;
 function showToast(msg, type = 'info') {
   let toast = document.getElementById('ns-toast');
@@ -764,7 +758,7 @@ function showToast(msg, type = 'info') {
   }, 3200);
 }
 
-// ── SLIDER TRACK FILL (visual) ────────────────────────────────────
+// SLIDER TRACK FILL (visual) 
 function updateSliderFill(slider) {
   const min = parseFloat(slider.min) || 0;
   const max = parseFloat(slider.max) || 100;
@@ -781,7 +775,7 @@ function initSliders() {
   });
 }
 
-// ── KEYBOARD NAVIGATION SUPPORT ───────────────────────────────────
+// KEYBOARD NAVIGATION SUPPORT 
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter') {
     const cur = state.currentScreen;
@@ -806,7 +800,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// ── INIT ──────────────────────────────────────────────────────────
+// INIT 
 document.addEventListener('DOMContentLoaded', () => {
   generateStars();
   populateDayDropdown();
@@ -820,12 +814,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   updateDurationSummary();
 
-  // Bug #2 fix: update valid days when month or year changes
   const monthSel = document.getElementById('sel-month');
   const yearInput = document.getElementById('input-year');
   if (monthSel) monthSel.addEventListener('change', updateDayOptions);
   if (yearInput) yearInput.addEventListener('input', updateDayOptions);
 
-  // Bug #2 fix: slider fill on init — ensure thumb matches track position
   document.querySelectorAll('input[type="range"]').forEach(sl => updateSliderFill(sl));
 });
